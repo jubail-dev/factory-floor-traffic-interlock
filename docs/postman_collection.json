@@ -1,0 +1,264 @@
+{
+  "info": {
+    "_postman_id": "8e7d3c2a-4b11-4f82-9a35-9f8e1a2b3c4d",
+    "name": "Factory Floor Traffic & Bay Interlock API",
+    "description": "Postman Collection v2.1 for the Factory Floor Traffic & Bay Interlock System backend REST API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000",
+      "type": "string"
+    },
+    {
+      "key": "junctionId",
+      "value": "bay-1",
+      "type": "string"
+    },
+    {
+      "key": "commandId",
+      "value": "bay-1-cmd-1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "health"]
+        }
+      }
+    },
+    {
+      "name": "List Junctions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/junctions",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "junctions"]
+        }
+      }
+    },
+    {
+      "name": "Create Junction",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{junctionId}}\",\n  \"name\": \"Main Factory Bay 1\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/junctions",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "junctions"]
+        }
+      }
+    },
+    {
+      "name": "Get Junction Details",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/junctions/{{junctionId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "junctions", "{{junctionId}}"]
+        }
+      }
+    },
+    {
+      "name": "Submit Telemetry Event (Arrival)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": \"evt-1001\",\n  \"sequence_no\": 1,\n  \"type\": \"ARRIVAL\",\n  \"direction\": \"NS\",\n  \"count\": 3\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/junctions/{{junctionId}}/events",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "junctions", "{{junctionId}}", "events"]
+        }
+      }
+    },
+    {
+      "name": "Submit Emergency Event",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": \"emg-2001\",\n  \"sequence_no\": 2,\n  \"direction\": \"EW\",\n  \"active\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/junctions/{{junctionId}}/emergency",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "junctions", "{{junctionId}}", "emergency"]
+        }
+      }
+    },
+    {
+      "name": "Activate Manual Override",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"direction\": \"EW\",\n  \"duration_sec\": 30,\n  \"reason\": \"Forklift convoy transfer\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/junctions/{{junctionId}}/manual",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "junctions", "{{junctionId}}", "manual"]
+        }
+      }
+    },
+    {
+      "name": "Return to Auto Mode",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/junctions/{{junctionId}}/auto",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "junctions", "{{junctionId}}", "auto"]
+        }
+      }
+    },
+    {
+      "name": "Configure Controller Simulation Mode",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sim_mode\": \"MANUAL_ACK\",\n  \"delay_ms\": 0\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/junctions/{{junctionId}}/controller/config",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "junctions", "{{junctionId}}", "controller", "config"]
+        }
+      }
+    },
+    {
+      "name": "Submit Controller ACK / NACK",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"command_id\": \"{{commandId}}\",\n  \"status\": \"ACK\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/junctions/{{junctionId}}/controller/ack",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "junctions", "{{junctionId}}", "controller", "ack"]
+        }
+      }
+    },
+    {
+      "name": "Recover Controller from FAIL_SAFE",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/junctions/{{junctionId}}/controller/recover",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "junctions", "{{junctionId}}", "controller", "recover"]
+        }
+      }
+    },
+    {
+      "name": "Query Audit Logs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/junctions/{{junctionId}}/audit?limit=50",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "junctions", "{{junctionId}}", "audit"],
+          "query": [
+            {
+              "key": "event_type",
+              "value": "VEHICLE_ARRIVAL",
+              "disabled": true
+            },
+            {
+              "key": "direction",
+              "value": "NS",
+              "disabled": true
+            },
+            {
+              "key": "mode",
+              "value": "AUTO",
+              "disabled": true
+            },
+            {
+              "key": "limit",
+              "value": "50"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
